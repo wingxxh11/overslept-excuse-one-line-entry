@@ -1,29 +1,26 @@
 """The Funniest Excuse You Overslept With.
 
-One line, built on an aviation mechanism instead of the usual
-alarm, blanket, or dream excuses: waking up is a morning
-flight out of bed, and that flight was cancelled for crew
-rest. The turn is saved for the last words -- the sleeper
-was the whole crew, so the legally rested crew and the
-person who failed to wake up are the same person. The
-excuse therefore explains the oversleep (nobody was cleared
-to operate the morning) while the specific industry phrase
-"crew rest" keeps it concrete rather than a vague groan
-about mornings.
+One line, built on a retirement mechanism: the alarm clock
+is not broken or ignored, it retired at 6:59 -- one minute
+before it was needed -- and left a farewell note saying
+"You've got this." The note's misplaced confidence sets up
+the punch, saved for the last three words: "I did not."
+The specific time makes the betrayal concrete, the quoted
+note gives the clock a personality, and the flat denial
+lands the oversleep without any extra explanation.
 """
 
 import os
 from pathlib import Path
 
 
-# Revision 1 (tighten): "morning flight" moves the time anchor
-# up front where it also reads as a real scheduled departure,
-# the semicolon drops the filler "and", and "whole crew" is
-# shorter and blunter than "entire crew" as the final punch.
-# 96 -> 86 chars; setup and turn both survive in one reading.
+# R2 revision: retirement-note mechanism replaces the crew-
+# rest line. "retired at 6:59" is the concrete betrayal, the
+# quoted note carries the false confidence, and the punch
+# "I did not." answers it in three flat words. 90 chars.
 ENTRY_TEXT = (
-    "Sorry, my morning flight out of bed was cancelled "
-    "for crew rest; I was the whole crew."
+    "Sorry, my alarm clock retired at 6:59 and left a note "
+    "saying 'You've got this.' I did not."
 )
 
 DEFAULT_OUTPUT_DIR = Path("/output")
@@ -60,6 +57,13 @@ def check_gate(text: str) -> None:
         raise ValueError("entry must not have leading/trailing space")
     if "  " in text:
         raise ValueError("entry must not contain double spaces")
+    # R2 hardening: a tab would render as uneven spacing in
+    # the judge view, and the whole mechanism depends on the
+    # flat final denial, so pin both down explicitly.
+    if "\t" in text:
+        raise ValueError("entry must not contain tab characters")
+    if not text.endswith("I did not."):
+        raise ValueError("entry must end with the punch 'I did not.'")
 
 
 def write_entry() -> None:
